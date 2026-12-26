@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Port the "Subtract before you finish" pass, clickable table row and loading skeleton to both Swiss skills; status pips now name the state in words.
+
 ### Changed
 
 - Add hourly published-release synchronization through reviewed PRs, explicit CI dispatch, immutable source bindings and refusal of incompatible host changes.
