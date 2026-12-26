@@ -176,6 +176,8 @@ either flavor and with `.dark`.
 
 **Label pattern** (pervasive): mono, `text-xs`, `uppercase`, `tracking-[0.2em]`,
 weight 400 inactive / 700 active, `text-muted-foreground` → `text-foreground` active.
+Use it to name something the reader needs named, never as a decorative line above a
+heading.
 
 **Tabular figures for data:** `font-variant-numeric: tabular-nums` on numerals in
 columns, tables, chart axes, stat blocks.
@@ -290,6 +292,36 @@ Small inline badges: `font-mono text-[0.65rem] px-2 py-0.5 uppercase tracking-[0
 - No full-color images outside the named photography-content exception.
 - Ink/cream still dominate. Accents are seasoning; a surface where Red or Turquoise
   out-covers ink/cream has gone too far.
+
+## Subtract before you finish
+
+A screen can follow every token above and still be full of things nobody
+needs. Run this pass on each screen before calling it done:
+
+- **Normal is plain text.** Tags and status pips mark exceptions: overdue,
+  failed, unsaved. If every row carries the same badge, remove it and write
+  the state as text, with its date when that helps.
+- **Words name the state.** A dot, a color or a weight may support the word,
+  never replace it.
+- **Never invent data.** No made-up metrics, ratings, testimonials or
+  activity. If the data is missing, show an empty state that says so. Mark
+  sample data in a mockup as sample.
+- **Cut text that repeats its label.** No slogans, no decorative label above
+  a heading, no sentence explaining an obvious button. Always keep prices,
+  limits, deadlines, formats and consequences.
+- **No colored stripe down the side of a card, row or callout.**
+- **One modal at a time.** Do the smaller step inline. The exception is
+  confirming something irreversible.
+- **One loading state, then one swap.** Use a single skeleton with the size
+  of the final content, so nothing moves when it arrives.
+- **The whole row is the target.** If a row opens something, one real link
+  covers it.
+
+Then look once more and delete anything the reader would not miss. Do not
+remove a feature, filter or metric the user asked for: list it as a suggested
+cut and let them decide. The segment stripe, both Structural Blocks and
+Turquoise decoration are identity, so this pass keeps them, within the limits
+above.
 
 ## References
 

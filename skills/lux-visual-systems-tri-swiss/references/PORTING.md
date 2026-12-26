@@ -8,6 +8,12 @@ Preserved source docs are audit records, not host-specific runtime instructions.
 
 Theme and component paths repaired; complete Tailwind-only block removal, font loading, heading font application, palette selection, and design-license boundaries clarified. Theme tokens/dual-accent exceptions unchanged.
 
+## Later upstream sync
+
+2026-12-25: the "Subtract before you finish" section, label rule and
+`components.md` come from branch `feat/subtract-pass` of `lux-visual-systems-tri-swiss`.
+`source-SKILL.md` stays as the original snapshot and does not contain them.
+
 ## Offline verification
 
 Port Python suite: 2 tests passed. Run via `terminal`
