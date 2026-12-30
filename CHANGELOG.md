@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Synchronize Three Axes 1.8.0 from `f13b1b2ebe107fb3632934e906b0bef0718e3b87` (three-axes-framework-v1.8.0); preserve the hermes host adapter. Setup is now optional and never blocks work, the nearest project profile applies, and new project profiles stay out of commits.
+
 ### Added
 
 - Port the "Subtract before you finish" pass, clickable table row and loading skeleton to both Swiss skills; status pips now name the state in words.

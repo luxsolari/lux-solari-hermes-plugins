@@ -1,5 +1,13 @@
 # Journal
 
+## 2026-12-30 — follow Three Axes 1.8.0
+
+- User asked for 1.8.0 to reach every marketplace that carries it. Bound this hermes source to three-axes-framework-v1.8.0 at f13b1b2ebe107fb3632934e906b0bef0718e3b87.
+- The generic synchronizer correctly refused the release because hooks changed. Hermes ships no hooks, so only the conversational wording was ported: setup is optional, one reminder follows the first task that changes files, "keep defaults" saves the defaults, the nearest project profile applies, and new project profiles stay out of commits.
+- Verified locally: scripts/run_checks.py and the offline binding check. No live Hermes session was run.
+- Open at entry creation: merge only after the framework tag and release are published and this branch's CI passes. No collection release or tag is created.
+- Files: maintenance/three-axes; skills/three-axes-framework; SOURCE.json; tests/test_release_sync.py; CHANGELOG.md; JOURNAL.md.
+
 ## 2026-12-25 — Port the Lux Visual Systems subtract pass
 
 - Changed: both Swiss skills gain "Subtract before you finish" and the label rule; components.md is byte-identical to the canonical repositories' feat/subtract-pass branches (clickable row, skeleton, one modal, pips that name the state).
