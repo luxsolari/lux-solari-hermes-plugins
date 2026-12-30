@@ -1,7 +1,7 @@
 ---
 name: three-axes-framework
 description: "Calibrate AI help by mastery, consequence, and intent."
-version: 1.7.3
+version: 1.8.0
 author: Lux Solari (luxsolari), Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -205,23 +205,29 @@ project's AGENTS.md / .hermes.md, or the conversation so far).
 
 ## Setup and Persistence
 
-Before local project work while this skill is loaded, check for a valid persistent
-profile. If absent, pause that work and ask scope (global/project), then the three
-axis values one question at a time. Use ordinary chat if no question tool exists.
+A saved profile is optional. Without one, use the defaults and start on what was
+asked; never pause work to collect a profile or ask setup questions unprompted.
+After the first task in a session that changed files, end that reply once with a
+line saying which defaults apply and that "three-axes setup" tunes them or "keep
+defaults" stops the reminder. Skip it for conversation, read-only tasks, unattended
+runs, and strict output formats. "Keep defaults" saves them as the global profile.
 A valid partial profile counts; empty, malformed, non-object, or invalid profiles
-do not. Read, merge, and write with Hermes file tools; resume only after readback.
+are ignored. Read, merge, and write with Hermes file tools, then read back.
 This is assistant discipline, **not** an automatic tool-denial hook.
 
 Resolve defaults (`medium`, `medium`, `balanced`) → global → project → session,
 then apply task-scoped signals. Global state is `three-axes-profile.json` under
-`HERMES_HOME` (fallback: `~/.hermes`); project state is `.three-axes.json` at the
-project root. Session overrides stay in conversation, not a global session file.
+`HERMES_HOME` (fallback: `~/.hermes`); project state is the nearest valid
+`.three-axes.json` from the working directory upward, saved at the project root.
+Keep a new project profile out of commits by listing `/.three-axes.json` in the file
+that `git rev-parse --git-path info/exclude` names; share it only on request. Confirm
+before changing one that git already tracks. Session overrides stay in conversation, not a global session file.
 Validate mastery/consequence as `low|medium|high`, intent as `growth|balanced|output`.
 Do not migrate or write legacy Codex/Claude profiles without explicit approval.
 
 ## Pitfalls
 
-- No SessionStart injection, native setup gate, automatic session-file clearing,
+- No SessionStart injection, native reminder hook, automatic session-file clearing,
   or registered `three-axes-*` command aliases ship here. Reload this skill and
   its baseline in a new session; summarize ephemeral overrides in a handoff.
 - Command wording is natural-language routing, not a shell executable. Hermes

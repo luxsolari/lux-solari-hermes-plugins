@@ -146,7 +146,7 @@ class ReleaseSyncTests(unittest.TestCase):
 
     def test_current_release_has_execution_context_rule_and_shared_identity(self):
         lock = sync.check(ROOT)
-        known = {"1.7.2": "cd0bc9066ad064c58a6981d93a1c4d34107a018b", "1.7.3": "b73c4c495ac87454c6544a11f34f152f151ea6b5"}
+        known = {"1.7.2": "cd0bc9066ad064c58a6981d93a1c4d34107a018b", "1.7.3": "b73c4c495ac87454c6544a11f34f152f151ea6b5", "1.8.0": "f13b1b2ebe107fb3632934e906b0bef0718e3b87"}
         if lock["version"] in known:
             self.assertEqual(lock["revision"], known[lock["version"]])
         prefix, skill = sync.host_paths(lock["host"])
